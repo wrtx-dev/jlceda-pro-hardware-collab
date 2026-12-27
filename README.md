@@ -15,6 +15,7 @@
 - **开工必问**：截图策略（每步/仅最终/不需要）、KiCad 权限（仅嘉立创EDA/可辅助）、焊接偏好与条件、嘉立创元件库约束、是否可改已下单文件。
 - **能力边界与分工**：遇到 DDR、信号净空区/keepout、高速/阻抗、射频、精密模拟、功率/EMC 等不擅长或高风险设计，必须立即询问用户选择：A agent 自动 / B 用户自己 / C 协同。
 - **DFM / 3D 打印 / 嵌件**：CNC 薄壁/窄槽/装夹面/倒扣修复；专用 3D 打印外壳设计；按厂商规格选镶嵌螺母并核对孔径/孔深/≥3mm 壁厚/≥14×14mm 平面/压紧 PCB 高度和螺丝长度。
+- **提交厂商前内部 DFM 自审**：3D 打印 STL 必须运行 `scripts/audit_stl_dfm.py`（水密/流形/单连通/无退化、按内法线测壁厚 ≥1mm、bbox）并检查悬垂/桥接/窄槽/嵌件；PCB/CNC 同步自审，未通过不得上传/下单。
 - **备料与 SMT 优化**：按用户焊接条件拆分 SMT/手焊；核验实时库存；同封装同参数替代；生成独立 SMT-only BOM/CPL，不覆盖完整 BOM。
 - **可复验交付**：原始 DRC/几何/STL/Gerber/库存证据、真实截图（按用户要求）、未验证项单列。
 
@@ -38,7 +39,8 @@ jlceda-pro-hardware-collab/
 │   ├── sourcing-and-smt.md
 │   └── evidence-and-handoff.md
 └── scripts/
-    └── check_stl.py          # 标准库二进制 STL 校验脚本
+    ├── check_stl.py          # 标准库二进制 STL 校验脚本
+    └── audit_stl_dfm.py      # 提交前内部 DFM 自审（网格健康+壁厚）
 ```
 
 ## 渐进式披露
@@ -66,10 +68,11 @@ git clone https://github.com/wrtx-dev/jlceda-pro-hardware-collab.git \
 
 开始 PCB 任务时，agent 应先读取 `SKILL.md`，再按阶段读取对应参考文件。任何强制闸门未满足（用户必问未回答、官方技能/CLI 不可用、DRC/独立几何不通过、行业检查记录缺失、嵌件/压紧不匹配等）都必须停止并向用户确认。
 
-STL 校验脚本可独立使用：
+STL 校验与提交前内部 DFM 自审可独立使用：
 
 ```bash
 python3 scripts/check_stl.py your.stl --expect-size 88,88,10.1
+python3 scripts/audit_stl_dfm.py your.stl --min-wall 1.0 --samples 700 --expect-size 88,88,10.1
 ```
 
 ## 要求与限制

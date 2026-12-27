@@ -12,6 +12,7 @@
 
 - PCB 行业规范检查记录 `assets/pcb-review-record.md`：每个适用 P/R/F 项有 PASS/FAIL/N/A+证据；N/A 写原因；关键项 FAIL 不得放行。
 - 原始命令/脚本输出（而非总结数字）：DRC JSON、CadQuery 断言、STL 包围盒/三角面数、Gerber 钻孔/光圈解析、库存查询原始字段。
+- 内部 DFM 自审证据：`scripts/audit_stl_dfm.py` 的 PASS 输出（最小壁厚/bbox/三角面/网格健康）或 PCB/CNC/嵌件检查结果；必须与实际提交厂商的文件同版本。
 - 可复现：从干净状态重跑脚本能得到相同几何；随机性/缓存步骤要重开工程复验。
 - 独立：不能只用自己生成的摘要 JSON 自证；关键指标应能从文件/Gerber/STL/源模型反算。
 - 版本锁定：提交哈希或产物 sha256；被截断/未保存的输出不算证据。

@@ -15,6 +15,7 @@ An Agent Skill for hardware engineering collaboration centered on **JLCEDA PRO P
 - **Mandatory kickoff questions**: screenshot policy (every step / final only / none), KiCad permission (JLCEDA only / auxiliary allowed), soldering preferences and conditions, JLC component library constraints, and whether ordered files may be modified.
 - **Competence boundary & task division**: for DDR, signal keep-out areas, high-speed/impedance, RF, precision analog, power/EMC or other high-risk/unfamiliar work, immediately ask the user to choose: A) agent does it, B) user does it, or C) collaborative division.
 - **DFM / 3D printing / inserts**: fix CNC thin walls, narrow slots, clamping surfaces and undercuts; create dedicated 3D-print enclosures; select vendor-approved heat-set inserts and verify hole diameter/depth, ≥3 mm wall thickness, ≥14×14 mm flat land, PCB clamp height and screw length.
+- **Pre-vendor self DFM audit**: before uploading/ordering, run `scripts/audit_stl_dfm.py` for 3D-print STL (watertight/manifold/single shell/no degenerate triangles, inward-normal ray wall thickness ≥1 mm, bbox) and check overhang/bridge/narrow slot/inserts; perform matching PCB/CNC self-audit. Failed audits block upload/order.
 - **Sourcing & SMT optimization**: split SMT and hand-soldered parts based on user soldering conditions; verify live stock; substitute with equivalent package/parameters; generate SMT-only BOM/CPL without overwriting the complete BOM.
 - **Reproducible handoff**: raw DRC/geometry/STL/Gerber/stock evidence, real screenshots (per user preference), and an explicit unverified-items section.
 
@@ -38,7 +39,8 @@ jlceda-pro-hardware-collab/
 │   ├── sourcing-and-smt.md
 │   └── evidence-and-handoff.md
 └── scripts/
-    └── check_stl.py          # Stdlib binary STL inspector
+    ├── check_stl.py          # Stdlib binary STL inspector
+    └── audit_stl_dfm.py      # Pre-vendor DFM audit (mesh health + wall thickness)
 ```
 
 ## Progressive disclosure
@@ -66,10 +68,11 @@ git clone https://github.com/wrtx-dev/jlceda-pro-hardware-collab.git \
 
 For a PCB task, the agent must read `SKILL.md` first and then load stage-specific references. If any hard gate is unsatisfied—unanswered mandatory questions, unavailable official skill/CLI, failing DRC or independent geometry, missing industry checklist records, or mismatched insert/clamp geometry—the agent must stop and confirm with the user.
 
-The STL checker can also be used standalone:
+The STL checker and pre-vendor DFM audit can be used standalone:
 
 ```bash
 python3 scripts/check_stl.py your.stl --expect-size 88,88,10.1
+python3 scripts/audit_stl_dfm.py your.stl --min-wall 1.0 --samples 700 --expect-size 88,88,10.1
 ```
 
 ## Requirements & limitations
