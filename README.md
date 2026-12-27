@@ -11,6 +11,7 @@
 - **优雅布线**：45°/圆弧走线、禁止 90° 直角/锐角、穿两孔走几何中线、不相切/不贴边、总线成束对称、载流/参考平面/晶振/差分/测试点逐项检查。
 - **官方工具链依赖**：高度依赖 `easyeda-cli` 官方技能、LCEDA-Pro 官方 CLI 和嘉立创官方器件库；API 必须实时 `doc` 渐进查询，不编造接口。
 - **安装前检查**：开工先检查官方 `easyeda-cli` 技能（`https://github.com/easyeda/easyeda-cli-skill`）是否已安装；未安装必须询问用户是否安装，未获同意不自动安装/不静默改用其他 EDA。
+- **整机/外壳协同设计（PCB 开始前必问）**：先问用户外壳设计——已有外壳或旧 CNC/定位板兼容性、是否允许同步重做、整机形态/握持/工艺与数量成本、人机与按键/旋钮/屏幕/接口、固定/螺丝/嵌件/压紧、Z 堆叠/限高、散热/EMC/安规/外观；从整机一体性同时设计 PCB 与外壳，禁止先做完 PCB 再套壳。
 - **开工必问**：截图策略（每步/仅最终/不需要）、KiCad 权限（仅嘉立创EDA/可辅助）、焊接偏好与条件、嘉立创元件库约束、是否可改已下单文件。
 - **能力边界与分工**：遇到 DDR、信号净空区/keepout、高速/阻抗、射频、精密模拟、功率/EMC 等不擅长或高风险设计，必须立即询问用户选择：A agent 自动 / B 用户自己 / C 协同。
 - **DFM / 3D 打印 / 嵌件**：CNC 薄壁/窄槽/装夹面/倒扣修复；专用 3D 打印外壳设计；按厂商规格选镶嵌螺母并核对孔径/孔深/≥3mm 壁厚/≥14×14mm 平面/压紧 PCB 高度和螺丝长度。
@@ -29,6 +30,7 @@ jlceda-pro-hardware-collab/
 │   └── pcb-review-record.md  # P/R/F 强制逐项检查记录模板
 ├── references/
 │   ├── workflow.md
+│   ├── whole-product-design.md
 │   ├── pcb-industry-standards.md
 │   ├── competence-and-division.md
 │   ├── easyeda-official-cli.md
@@ -45,6 +47,7 @@ jlceda-pro-hardware-collab/
 
 | 阶段 | 必读文件 |
 | --- | --- |
+| PCB 开工前整机/外壳协同 | `references/whole-product-design.md` |
 | 开工访谈/基线 | `references/workflow.md` §0–§2 |
 | 能力边界/高风险设计 | `references/competence-and-division.md` |
 | PCB/EDA | `references/easyeda-official-cli.md`、`references/pcb-industry-standards.md`、`references/dfm-checklists.md` |

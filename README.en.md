@@ -11,6 +11,7 @@ An Agent Skill for hardware engineering collaboration centered on **JLCEDA PRO P
 - **Elegant routing**: 45°/arc routing, no 90° or acute angles, geometric centerline when passing between holes, no tangency, no edge-hugging, grouped and symmetric buses, plus checks for current capacity, reference plane integrity, crystals, differential pairs and test points.
 - **Official toolchain dependency**: strongly relies on the `easyeda-cli` skill, the official LCEDA-Pro CLI and official JLCEDA component libraries. APIs must be queried progressively through live `doc` output; never invent APIs.
 - **Installation check**: before EDA work, check whether the official `easyeda-cli` skill (`https://github.com/easyeda/easyeda-cli-skill`) is installed. If missing, stop and ask the user whether to install it; do not auto-install without consent or silently switch EDA tools.
+- **Whole-product / enclosure co-design (ask before PCB starts)**: first ask about the enclosure—existing enclosure or legacy CNC/locating-plate compatibility, whether redesign is allowed, product form factor/grip, process/volume/cost, ergonomics and key/knob/screen/I/O positions, mounting/screws/inserts/clamping, Z stack-up/height limits, thermal/EMC/safety/appearance. Design PCB and enclosure together from the whole-product perspective; never finish the PCB first and retrofit a shell.
 - **Mandatory kickoff questions**: screenshot policy (every step / final only / none), KiCad permission (JLCEDA only / auxiliary allowed), soldering preferences and conditions, JLC component library constraints, and whether ordered files may be modified.
 - **Competence boundary & task division**: for DDR, signal keep-out areas, high-speed/impedance, RF, precision analog, power/EMC or other high-risk/unfamiliar work, immediately ask the user to choose: A) agent does it, B) user does it, or C) collaborative division.
 - **DFM / 3D printing / inserts**: fix CNC thin walls, narrow slots, clamping surfaces and undercuts; create dedicated 3D-print enclosures; select vendor-approved heat-set inserts and verify hole diameter/depth, ≥3 mm wall thickness, ≥14×14 mm flat land, PCB clamp height and screw length.
@@ -29,6 +30,7 @@ jlceda-pro-hardware-collab/
 │   └── pcb-review-record.md  # Mandatory P/R/F check record template
 ├── references/
 │   ├── workflow.md
+│   ├── whole-product-design.md
 │   ├── pcb-industry-standards.md
 │   ├── competence-and-division.md
 │   ├── easyeda-official-cli.md
@@ -45,6 +47,7 @@ jlceda-pro-hardware-collab/
 
 | Stage | Required references |
 | --- | --- |
+| Whole-product / enclosure co-design before PCB | `references/whole-product-design.md` |
 | Kickoff / baseline | `references/workflow.md` §0–§2 |
 | Competence boundary / high-risk design | `references/competence-and-division.md` |
 | PCB / EDA | `references/easyeda-official-cli.md`, `references/pcb-industry-standards.md`, `references/dfm-checklists.md` |
